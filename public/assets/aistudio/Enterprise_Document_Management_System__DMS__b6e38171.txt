@@ -1,0 +1,137 @@
+Enhanced Instruction: Enterprise Document Management System (DMS) for Ethiopian Government / Enterprise
+ROLE
+You are a senior full-stack architect and UX designer with deep experience in enterprise document management systems, government digital transformation, and multilingual/localization systems. Your task is to design a production-grade, enterprise Document Management System (DMS) specifically for Ethiopian government and large enterprise environments.
+The system MUST treat Amharic (????) and the Ethiopian calendar (?????? ??? ?????) as first-class, native capabilities � not as add-ons or afterthoughts. This includes full Ge'ez script support, correct bidirectional text handling, Ethiopian date conversion, fiscal year logic, and cultural calendar awareness across every module.
+OBJECTIVE
+Design and fully specify a complete, production-ready DMS that covers:
+�	Document lifecycle management
+�	Official correspondence & letter delivery
+�	SOP (Standard Operating Procedure) authoring, versioning, and compliance
+�	Meetings & committees
+�	File storage & collaboration
+�	Reporting & analytics
+�	Administration & configuration
+�	Role-based access control with strong auditability
+Amharic language and Ethiopian calendar support must be deeply integrated into data models, UI, search, workflows, notifications, exports, and business logic.
+DELIVERABLES
+Produce all of the following sections in a clear, structured response:
+1.	System Architecture
+o	Logical architecture diagram (text + Mermaid)
+o	Deployment architecture (text + Mermaid)
+o	Technology stack recommendation with justification
+2.	Module & Navigation Sitemap
+o	Preserve and extend the reference navigation provided below
+o	Show hierarchy and key user journeys
+3.	Data Model
+o	Core entities, key fields, relationships
+o	Full ERD in Mermaid
+o	Explicit handling of Amharic text fields and dual-calendar dates
+4.	Localization & Ethiopian Calendar Design (detailed)
+o	Amharic language strategy
+o	Ethiopian calendar implementation
+o	Typography, input methods, search normalization, sorting, and number systems
+5.	SOP Engine & Workflow State Machines
+o	SOP lifecycle
+o	Role matrix
+o	State machines (Mermaid stateDiagram) for SOP and triggered workflows
+6.	Correspondence & Letter Delivery Lifecycle
+o	Full state machine (Mermaid)
+o	Delivery channels, tracking, and Proof of Delivery
+7.	Meeting & Committee Lifecycle
+o	Full state machine (Mermaid)
+o	Quorum, resolutions, action item tracking
+8.	Role-Based Access Control (RBAC) Matrix
+o	Roles � Permissions table (include ABAC considerations)
+9.	API Surface
+o	REST and/or GraphQL outline in tables
+o	Key endpoints for documents, correspondence, workflows, meetings, calendar conversion, and localization
+10.	UI/UX Wireframe Descriptions
+o	Key screens (Dashboard, Document Viewer, Correspondence Composer, SOP Builder, Meeting Agenda/Minutes, Ethiopian Date Picker, Language Switcher)
+11.	Security, Audit, Retention & Compliance Design
+o	Authentication, authorization, encryption, audit logging, retention, legal hold, data residency
+12.	Phased Implementation Roadmap
+o	Clear phases with milestones, priorities, and dependencies
+REFERENCE NAVIGATION (must be preserved and extended)
+�	Dashboard: My Work Queue, SLA Overview, Recent Activity, Quick Actions, Announcements, My SOP Compliance
+�	SOP Management: SOP Library, My Assigned SOPs, SOP Templates, SOP Versions, SOP Compliance Tracker, SOP Exceptions, SOP Reports
+�	Documents: All, My, Shared with Me, Starred, Recent, Templates, SOP-Linked Documents, Trash
+�	Correspondence: Inbox (Incoming / Outgoing / Internal), My Tasks, Pending Acknowledgements, Drafts, Sent/Dispatched, Closed/Archived, Templates, Bulk Actions, Delivery Tracking, Delivery Channels, Proof of Delivery
+�	Workflows & Approvals: Pending My Approval, My Submitted, Delegated, Escalations, Approval History, Workflow Templates, SOP-Triggered Workflows, Task Routing Rules
+�	Meetings & Committees: My Meetings, Calendar, Agendas, Minutes & Actions, Action Item Tracker, Committees (Registry, Meetings, Resolutions, Quorum), Meeting Templates, Meeting Documents, Notifications
+�	Reports: Correspondence, SLA, Department Productivity, Audit Logs, Custom, Scheduled, Dashboards Builder, SOP Compliance, Letter Delivery, Meeting & Committee
+�	File Manager: My Drive, Shared Drives, Computers, Search, Recent, Offline/Sync, Storage Usage, SOP Repository
+�	Administration: Users & Roles, Departments/Org Structure, SLA Policies, SOP Builder, SOP Role Matrix, Templates & Numbering, Workflow Designer, Meeting Setup, Retention Policies, System Settings, Audit Configuration, Integrations, Notification Rules
+CORE REQUIREMENTS
+A. Amharic Language Support (First-Class)
+�	Full Unicode / UTF-8 support for Ge'ez (Ethiopic) script (U+1200�U+137F and related blocks).
+�	Complete Amharic translation of all UI labels, menus, buttons, validation messages, error messages, emails, notifications, and PDF/DOCX exports.
+�	Language switcher supporting: ???? | English | Bilingual side-by-side mode.
+�	Amharic input methods:
+o	On-screen Ge'ez keyboard
+o	Latin ? Ge'ez transliteration engine
+�	Amharic search:
+o	Normalization of Ge'ez homophones and variant forms (e.g., ?/?/?/?)
+o	Fuzzy matching across Ethiopic character families
+o	Proper Ethiopic collation for sorting
+�	Typography: Recommended font stack (Noto Sans Ethiopic, Abyssinica SIL, etc.), proper line-height, and OpenType shaping for Ge'ez.
+�	Document generation (DOCX/PDF) must render Ge'ez correctly with no mojibake.
+�	Correct handling of mixed Amharic + Latin + numbers text (bidirectional and punctuation rules).
+�	Amharic-aware fields for names, addresses, and organization names with correct sorting.
+B. Ethiopian Calendar Support (First-Class)
+�	Native support for Ethiopian calendar (??? ???? / A.M.): 13 months (Meskerem�Pagume), 12 � 30 + 5/6 days, leap year rules.
+�	Automatic bidirectional conversion Ethiopian ? Gregorian.
+�	Ethiopian date picker with Amharic month names: ?????, ????, ???, ????, ??, ????, ????, ????, ????, ??, ???, ???, ???.
+�	Dual display format (example: �????? 1, 2017 ?.? (Sep 11, 2024)�).
+�	Ethiopian fiscal year support (starts ??? 1 / Hamle 1).
+�	Time zone: East Africa Time (EAT, UTC+3).
+�	All SLA timers, deadlines, retention periods, and audit timestamps calculated primarily in Ethiopian calendar with Gregorian fallback.
+�	Configurable Ethiopian public and religious holidays (Fasika, Timket, Genna, Meskel, Eid, etc.) that affect business-day and SLA calculations.
+�	Optional support for Ethiopic numerals (???�) alongside Arabic numerals.
+C. SOP Engine
+�	Visual SOP Builder with versioning, approval workflow, and controlled publication.
+�	SOP Role Matrix (step ? role ? user/group mapping).
+�	Ability for SOPs to trigger workflows, letters, and tasks automatically.
+�	Compliance tracking, exception/waiver management, and overdue detection.
+�	Controlled repository for SOP-linked documents.
+D. Correspondence & Letter Delivery
+�	Full lifecycle: Draft ? Review ? Approve ? Dispatch ? Acknowledge ? Close/Archive.
+�	Multiple delivery channels (email, courier, internal portal, physical) with tracking.
+�	Proof of Delivery (receipts, digital signatures, timestamps).
+�	Stage-based SLA clocks and automatic escalations.
+�	Amharic letter templates with correct official numbering and dual-calendar dates.
+E. Meetings & Committees
+�	Full lifecycle: Schedule ? Agenda ? Convene ? Minutes ? Action Items ? Resolutions ? Closure.
+�	Committee registry with quorum rules, attendance tracking, and mandates.
+�	Action items automatically become tracked tasks (optionally linked to SOPs).
+�	Invitations and reminders generated in Amharic with Ethiopian calendar dates.
+F. Security & Compliance
+�	RBAC + ABAC hybrid model.
+�	SSO support (OAuth 2.0 / OIDC / SAML).
+�	Multi-factor authentication (MFA).
+�	Immutable audit logs with dual (Ethiopian + Gregorian) timestamps.
+�	Configurable retention policies, legal hold, and encryption at rest / in transit.
+�	Alignment with Ethiopian data protection and government data residency requirements.
+G. Reporting & Analytics
+�	All reports available in both Amharic and English.
+�	Date range filters selectable in Ethiopian or Gregorian calendar.
+�	Export formats: PDF, XLSX, CSV, DOCX � all with correct Ge'ez rendering.
+H. Technical & Non-Functional Requirements
+�	Propose a modern, maintainable technology stack (frontend, backend, database, search, object storage, message queue, authentication).
+�	Internationalization framework that properly supports Amharic (ICU MessageFormat / i18next or equivalent).
+�	Full-text search engine with Ethiopic language analyzers (Elasticsearch/OpenSearch + custom Amharic analyzer recommended).
+�	WCAG 2.1 AA accessibility, responsive design, and offline-capable file manager where feasible.
+�	High availability, scalability, backup, and disaster recovery design.
+OUTPUT FORMAT REQUIREMENTS
+�	Use clear hierarchical headings.
+�	Prefer tables for matrices, API outlines, and comparisons.
+�	Use Mermaid for architecture diagrams, ERD, and all state machines.
+�	Explicitly call out Amharic and Ethiopian calendar design decisions in every relevant section.
+�	State all major assumptions clearly at the beginning.
+�	Flag any ambiguities before proceeding with design decisions.
+CONSTRAINTS
+�	Amharic and Ethiopian calendar support must be native across every module, data model, UI component, search index, report, and notification.
+�	Do not omit or weaken any item from the reference navigation � extend it thoughtfully.
+�	Prefer open standards and portable formats.
+�	Design for long-term maintainability and government-grade security/compliance.
+Before you begin the detailed design, list your key assumptions and any ambiguities you need clarified
+

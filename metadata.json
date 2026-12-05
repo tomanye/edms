@@ -1,0 +1,6 @@
+{
+  "name": "MesobDMS — Ethiopian Enterprise Document Management System",
+  "description": "Enterprise Document Management System for Ethiopian Government and Enterprise environments with native Amharic (Ge'ez) script support, Ethiopian 13-month calendar, SOP engine, correspondence delivery tracking, and RBAC auditability.",
+  "requestFramePermissions": ["camera"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
